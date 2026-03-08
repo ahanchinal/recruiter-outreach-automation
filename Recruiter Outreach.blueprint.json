@@ -1,0 +1,1376 @@
+{
+    "name": "Recruiter Outreach",
+    "flow": [
+        {
+            "id": 10,
+            "module": "http:ActionSendData",
+            "version": 3,
+            "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+            },
+            "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://api.apollo.io/api/v1/labels",
+                "gzip": true,
+                "method": "get",
+                "headers": [
+                    {
+                        "name": "X-Api-Key",
+                        "value": "YOUR_APOLLO_API_KEY"
+                    },
+                    {
+                        "name": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "name": "Cache-Control",
+                        "value": "no-cache"
+                    },
+                    {
+                        "name": "accept",
+                        "value": "application/json"
+                    }
+                ],
+                "timeout": "",
+                "useMtls": false,
+                "authPass": "",
+                "authUser": "",
+                "bodyType": "",
+                "serializeUrl": false,
+                "shareCookies": false,
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "followAllRedirects": false,
+                "rejectUnauthorized": true
+            },
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "qs": {
+                            "mode": "chose"
+                        },
+                        "method": {
+                            "mode": "chose",
+                            "label": "GET"
+                        },
+                        "headers": {
+                            "mode": "chose",
+                            "items": [
+                                null,
+                                null,
+                                null,
+                                null
+                            ]
+                        },
+                        "bodyType": {
+                            "label": "Empty"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "handleErrors",
+                        "type": "boolean",
+                        "label": "Evaluate all states as errors (except for 2xx and 3xx )",
+                        "required": true
+                    },
+                    {
+                        "name": "useNewZLibDeCompress",
+                        "type": "hidden"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "serializeUrl",
+                        "type": "boolean",
+                        "label": "Serialize URL",
+                        "required": true
+                    },
+                    {
+                        "name": "method",
+                        "type": "select",
+                        "label": "Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "get",
+                                "head",
+                                "post",
+                                "put",
+                                "patch",
+                                "delete",
+                                "options"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "headers",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Headers"
+                    },
+                    {
+                        "name": "qs",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Query String"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "validate": {
+                            "enum": [
+                                "raw",
+                                "x_www_form_urlencoded",
+                                "multipart_form_data"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "parseResponse",
+                        "type": "boolean",
+                        "label": "Parse response",
+                        "required": true
+                    },
+                    {
+                        "name": "authUser",
+                        "type": "text",
+                        "label": "User name"
+                    },
+                    {
+                        "name": "authPass",
+                        "type": "password",
+                        "label": "Password"
+                    },
+                    {
+                        "name": "timeout",
+                        "type": "uinteger",
+                        "label": "Timeout",
+                        "validate": {
+                            "max": 300,
+                            "min": 1
+                        }
+                    },
+                    {
+                        "name": "shareCookies",
+                        "type": "boolean",
+                        "label": "Share cookies with other HTTP modules",
+                        "required": true
+                    },
+                    {
+                        "name": "ca",
+                        "type": "cert",
+                        "label": "Self-signed certificate"
+                    },
+                    {
+                        "name": "rejectUnauthorized",
+                        "type": "boolean",
+                        "label": "Reject connections that are using unverified (self-signed) certificates",
+                        "required": true
+                    },
+                    {
+                        "name": "followRedirect",
+                        "type": "boolean",
+                        "label": "Follow redirect",
+                        "required": true
+                    },
+                    {
+                        "name": "useQuerystring",
+                        "type": "boolean",
+                        "label": "Disable serialization of multiple same query string keys as arrays",
+                        "required": true
+                    },
+                    {
+                        "name": "gzip",
+                        "type": "boolean",
+                        "label": "Request compressed content",
+                        "required": true
+                    },
+                    {
+                        "name": "useMtls",
+                        "type": "boolean",
+                        "label": "Use Mutual TLS",
+                        "required": true
+                    },
+                    {
+                        "name": "followAllRedirects",
+                        "type": "boolean",
+                        "label": "Follow all redirect",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 11,
+            "module": "http:ActionSendData",
+            "version": 3,
+            "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+            },
+            "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://api.apollo.io/api/v1/contacts/search?sort_ascending=false",
+                "data": "{\r\n  \"label_ids\": [\"{{10.data[].id}}\"],\n  \"page\": 1,\n  \"per_page\": 25\n}",
+                "gzip": true,
+                "method": "get",
+                "headers": [
+                    {
+                        "name": "Cache-Control",
+                        "value": "no-cache"
+                    },
+                    {
+                        "name": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "name": "accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "name": "X-Api-Key",
+                        "value": "YOUR_APOLLO_API_KEY"
+                    }
+                ],
+                "timeout": "",
+                "useMtls": false,
+                "authPass": "",
+                "authUser": "",
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "serializeUrl": false,
+                "shareCookies": false,
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "followAllRedirects": false,
+                "rejectUnauthorized": true
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "qs": {
+                            "mode": "chose"
+                        },
+                        "method": {
+                            "mode": "chose",
+                            "label": "GET"
+                        },
+                        "headers": {
+                            "mode": "chose",
+                            "items": [
+                                null,
+                                null,
+                                null,
+                                null
+                            ]
+                        },
+                        "bodyType": {
+                            "label": "Raw"
+                        },
+                        "contentType": {
+                            "label": "JSON (application/json)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "handleErrors",
+                        "type": "boolean",
+                        "label": "Evaluate all states as errors (except for 2xx and 3xx )",
+                        "required": true
+                    },
+                    {
+                        "name": "useNewZLibDeCompress",
+                        "type": "hidden"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "serializeUrl",
+                        "type": "boolean",
+                        "label": "Serialize URL",
+                        "required": true
+                    },
+                    {
+                        "name": "method",
+                        "type": "select",
+                        "label": "Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "get",
+                                "head",
+                                "post",
+                                "put",
+                                "patch",
+                                "delete",
+                                "options"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "headers",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Headers"
+                    },
+                    {
+                        "name": "qs",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Query String"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "validate": {
+                            "enum": [
+                                "raw",
+                                "x_www_form_urlencoded",
+                                "multipart_form_data"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "parseResponse",
+                        "type": "boolean",
+                        "label": "Parse response",
+                        "required": true
+                    },
+                    {
+                        "name": "authUser",
+                        "type": "text",
+                        "label": "User name"
+                    },
+                    {
+                        "name": "authPass",
+                        "type": "password",
+                        "label": "Password"
+                    },
+                    {
+                        "name": "timeout",
+                        "type": "uinteger",
+                        "label": "Timeout",
+                        "validate": {
+                            "max": 300,
+                            "min": 1
+                        }
+                    },
+                    {
+                        "name": "shareCookies",
+                        "type": "boolean",
+                        "label": "Share cookies with other HTTP modules",
+                        "required": true
+                    },
+                    {
+                        "name": "ca",
+                        "type": "cert",
+                        "label": "Self-signed certificate"
+                    },
+                    {
+                        "name": "rejectUnauthorized",
+                        "type": "boolean",
+                        "label": "Reject connections that are using unverified (self-signed) certificates",
+                        "required": true
+                    },
+                    {
+                        "name": "followRedirect",
+                        "type": "boolean",
+                        "label": "Follow redirect",
+                        "required": true
+                    },
+                    {
+                        "name": "useQuerystring",
+                        "type": "boolean",
+                        "label": "Disable serialization of multiple same query string keys as arrays",
+                        "required": true
+                    },
+                    {
+                        "name": "gzip",
+                        "type": "boolean",
+                        "label": "Request compressed content",
+                        "required": true
+                    },
+                    {
+                        "name": "useMtls",
+                        "type": "boolean",
+                        "label": "Use Mutual TLS",
+                        "required": true
+                    },
+                    {
+                        "name": "contentType",
+                        "type": "select",
+                        "label": "Content type",
+                        "validate": {
+                            "enum": [
+                                "text/plain",
+                                "application/json",
+                                "application/xml",
+                                "text/xml",
+                                "text/html",
+                                "custom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "data",
+                        "type": "buffer",
+                        "label": "Request content"
+                    },
+                    {
+                        "name": "followAllRedirects",
+                        "type": "boolean",
+                        "label": "Follow all redirect",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 19,
+            "module": "builtin:BasicFeeder",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "array": "{{11.data.contacts}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "array": {
+                            "mode": "edit"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "mode": "edit",
+                        "name": "array",
+                        "spec": [],
+                        "type": "array",
+                        "label": "Array"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 17,
+            "module": "datastore:GetRecord",
+            "version": 1,
+            "parameters": {
+                "datastore": "REDACTED_DATASTORE_ID"
+            },
+            "filter": {
+                "name": "Contact Validation",
+                "conditions": [
+                    [
+                        {
+                            "a": "{{19.email}}",
+                            "o": "exist"
+                        },
+                        {
+                            "a": "{{19.email}}",
+                            "b": "\"\"",
+                            "o": "text:notequal:ci"
+                        },
+                        {
+                            "a": "{{19.first_name}}",
+                            "o": "exist"
+                        },
+                        {
+                            "a": "{{19.first_name}}",
+                            "b": "\"\"",
+                            "o": "text:notequal:ci"
+                        }
+                    ]
+                ]
+            },
+            "mapper": {
+                "key": "{{19.email}}",
+                "returnWrapped": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "datastore": {
+                            "label": "Email Outreach"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "datastore",
+                        "type": "datastore",
+                        "label": "Data store",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key",
+                        "required": true
+                    },
+                    {
+                        "name": "returnWrapped",
+                        "type": "boolean",
+                        "label": "Return Wrapped Output",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "help": "",
+                        "name": "Email",
+                        "type": "text",
+                        "label": null,
+                        "default": null,
+                        "required": false,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "First_Name",
+                        "type": "text",
+                        "label": null,
+                        "default": null,
+                        "required": false,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "Last_Name",
+                        "type": "text",
+                        "label": null,
+                        "default": null,
+                        "required": false,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "Date_Sent",
+                        "type": "date",
+                        "label": null,
+                        "required": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": 14,
+            "module": "google-drive:getAFile",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": REDACTED_CONNECTION_ID
+            },
+            "filter": {
+                "name": "Duplication Filter",
+                "conditions": [
+                    [
+                        {
+                            "a": "{{17.Email}}",
+                            "o": "notexist"
+                        },
+                        {
+                            "a": "{{17.First_Name}}",
+                            "o": "notexist"
+                        },
+                        {
+                            "a": "{{17.Last_Name}}",
+                            "o": "notexist"
+                        }
+                    ]
+                ]
+            },
+            "mapper": {
+                "file": "/YOUR_GOOGLE_DRIVE_FOLDER/YOUR_RESUME_FILE_ID",
+                "select": "value",
+                "destination": "drive",
+                "formatDrawings": "image/jpeg",
+                "formatDocuments": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "formatSpreadsheets": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "formatPresentations": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "file": {
+                            "path": [
+                                "Aditya Hanchinal Resume",
+                                "AdityaHanchinal_Resume.pdf"
+                            ]
+                        },
+                        "select": {
+                            "label": "Select from the list"
+                        },
+                        "destination": {
+                            "label": "My Drive"
+                        },
+                        "formatDrawings": {
+                            "label": "JPEG"
+                        },
+                        "formatDocuments": {
+                            "label": "MS Word Document"
+                        },
+                        "formatSpreadsheets": {
+                            "label": "MS Excel"
+                        },
+                        "formatPresentations": {
+                            "label": "MS PowerPoint"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-restricted"
+                            },
+                            "label": "My Google Restricted connection (your-email@example.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-restricted",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Enter a File ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "map",
+                                "value"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDocuments",
+                        "type": "select",
+                        "label": "Convert Google Documents Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                "application/pdf",
+                                "application/vnd.oasis.opendocument.text",
+                                "text/html",
+                                "text/plain",
+                                "application/rtf",
+                                "text/markdown"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatSpreadsheets",
+                        "type": "select",
+                        "label": "Convert Google Spreadsheets Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                "application/x-vnd.oasis.opendocument.spreadsheet",
+                                "application/pdf",
+                                "text/csv"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatPresentations",
+                        "type": "select",
+                        "label": "Convert Google Slides Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDrawings",
+                        "type": "select",
+                        "label": "Convert Google Drawings Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "image/jpeg",
+                                "image/png",
+                                "image/svg+xml",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "Choose a Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "file",
+                        "type": "file",
+                        "label": "File ID",
+                        "required": true
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": [
+                [
+                    {
+                        "id": 12,
+                        "module": "google-email:ActionSendEmail",
+                        "version": 2,
+                        "parameters": {
+                            "account": REDACTED_CONNECTION_ID
+                        },
+                        "mapper": {
+                            "cc": [],
+                            "to": [
+                                "{{19.email}}"
+                            ],
+                            "bcc": [],
+                            "from": "",
+                            "html": "<div dir='3D\"ltr\"'>\r\n    <div>Dear {{19.first_name}},</div>\r\n    <div>&nbsp;</div>\r\n    <div>I hope you are doing well. I am reaching out to join {{19.organization_name}} as a Product Manager/Product Marketing Manager. I am attaching my resume for your perusal and a brief of my experiences is below:</div>\r\n    <div>&nbsp;</div>\r\n    <div>While in college, recognizing that booking transparency and pricing clarity were challenges faced by both aspiring artists and the client making a booking, I built an online marketplace for matching talent customised to client needs. As a two-member team, we were able to book over 500 shows and generate over $500,000 in revenue.<br><br>I then worked as Amit Trivedi&rsquo;s Chief of Staff and was part of a nascent team that built the independent music label AT Azaad, producing content achieving over 205M views on YouTube and over 160M audio streams across platforms.</div>\r\n    <div>&nbsp;</div>\r\n    <div>I am adept at market research, wireframes, product road mapping, GTM, and have completed a Master&apos;s degree from the University of Texas at Dallas in Management Information Systems along with certifications like PMP and Certified ScrumMaster.&nbsp;</div>\r\n    <div>&nbsp;</div>\r\n    <div>\r\n        <div>I love to build and look forward to applying the entrepreneurial and problem-solving skills that I&rsquo;ve gained to achieve {{19.organization_name}}&apos;s goals, and I&apos;m I positive will be a valuable addition to your team.</div>\r\n        <div><br></div>\r\n    </div>\r\n    <div>Thank you for your time and consideration. I will make myself available to speak with you at your earliest convenience.</div>\r\n    <div>&nbsp;</div>\r\n    <div>Regards,</div>\r\n    <div>Aditya Hanchinal</div>\r\n</div>",
+                            "subject": "Reaching Out to Join {{19.organization_name}}",
+                            "attachments": [
+                                {
+                                    "cid": "",
+                                    "data": "{{14.data}}",
+                                    "fileName": "{{14.name}}"
+                                }
+                            ]
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 1500,
+                                "y": 0,
+                                "messages": [
+                                    {
+                                        "category": "reference",
+                                        "severity": "warning",
+                                        "message": "Referenced module 'Google Drive - Download a File' [14] is not accessible."
+                                    },
+                                    {
+                                        "category": "reference",
+                                        "severity": "warning",
+                                        "message": "Referenced module 'Flow Control - Iterator' [19] is not accessible."
+                                    },
+                                    {
+                                        "category": "link",
+                                        "severity": "warning",
+                                        "message": "The module is not connected to the data flow."
+                                    }
+                                ]
+                            },
+                            "restore": {
+                                "expect": {
+                                    "cc": {
+                                        "mode": "chose"
+                                    },
+                                    "to": {
+                                        "mode": "chose",
+                                        "items": [
+                                            null
+                                        ]
+                                    },
+                                    "bcc": {
+                                        "mode": "chose"
+                                    },
+                                    "attachments": {
+                                        "mode": "chose",
+                                        "items": [
+                                            null
+                                        ]
+                                    }
+                                },
+                                "parameters": {
+                                    "account": {
+                                        "data": {
+                                            "scoped": "true",
+                                            "connection": "google-restricted"
+                                        },
+                                        "label": "My Google Restricted connection (your-email@example.com)"
+                                    }
+                                }
+                            },
+                            "parameters": [
+                                {
+                                    "name": "account",
+                                    "type": "account:google-restricted",
+                                    "label": "Connection",
+                                    "required": true
+                                }
+                            ],
+                            "expect": [
+                                {
+                                    "name": "from",
+                                    "type": "text",
+                                    "label": "From"
+                                },
+                                {
+                                    "name": "to",
+                                    "spec": {
+                                        "name": "value",
+                                        "type": "email",
+                                        "label": "Email address",
+                                        "required": true
+                                    },
+                                    "type": "array",
+                                    "label": "To",
+                                    "required": true
+                                },
+                                {
+                                    "name": "subject",
+                                    "type": "text",
+                                    "label": "Subject"
+                                },
+                                {
+                                    "name": "html",
+                                    "type": "text",
+                                    "label": "Content"
+                                },
+                                {
+                                    "name": "attachments",
+                                    "spec": [
+                                        {
+                                            "name": "fileName",
+                                            "type": "filename",
+                                            "label": "File name",
+                                            "required": true,
+                                            "semantic": "file:name"
+                                        },
+                                        {
+                                            "name": "data",
+                                            "type": "buffer",
+                                            "label": "Data",
+                                            "required": true,
+                                            "semantic": "file:data"
+                                        },
+                                        {
+                                            "name": "cid",
+                                            "type": "text",
+                                            "label": "Content-ID"
+                                        }
+                                    ],
+                                    "type": "array",
+                                    "label": "Attachments"
+                                },
+                                {
+                                    "name": "cc",
+                                    "spec": {
+                                        "name": "value",
+                                        "type": "email",
+                                        "label": "Email address"
+                                    },
+                                    "type": "array",
+                                    "label": "Copy recipient"
+                                },
+                                {
+                                    "name": "bcc",
+                                    "spec": {
+                                        "name": "value",
+                                        "type": "email",
+                                        "label": "Email address"
+                                    },
+                                    "type": "array",
+                                    "label": "Blind copy recipient"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": 18,
+                        "module": "datastore:AddRecord",
+                        "version": 1,
+                        "parameters": {
+                            "datastore": "REDACTED_DATASTORE_ID"
+                        },
+                        "mapper": {
+                            "key": "{{19.email}}",
+                            "data": {
+                                "Email": "{{19.email}}",
+                                "Date_Sent": "{{now}}",
+                                "Last_Name": "{{19.last_name}}",
+                                "First_Name": "{{19.first_name}}"
+                            },
+                            "overwrite": false
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 1800,
+                                "y": 0,
+                                "messages": [
+                                    {
+                                        "category": "reference",
+                                        "severity": "warning",
+                                        "message": "Referenced module 'Flow Control - Iterator' [19] is not accessible."
+                                    }
+                                ]
+                            },
+                            "restore": {
+                                "expect": {
+                                    "overwrite": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                "parameters": {
+                                    "datastore": {
+                                        "label": "Email Outreach"
+                                    }
+                                }
+                            },
+                            "parameters": [
+                                {
+                                    "name": "datastore",
+                                    "type": "datastore",
+                                    "label": "Data store",
+                                    "required": true
+                                }
+                            ],
+                            "expect": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key"
+                                },
+                                {
+                                    "name": "overwrite",
+                                    "type": "boolean",
+                                    "label": "Overwrite an existing record",
+                                    "required": true
+                                },
+                                {
+                                    "name": "data",
+                                    "spec": [
+                                        {
+                                            "name": "Email",
+                                            "type": "text",
+                                            "label": null
+                                        },
+                                        {
+                                            "name": "First_Name",
+                                            "type": "text",
+                                            "label": null
+                                        },
+                                        {
+                                            "name": "Last_Name",
+                                            "type": "text",
+                                            "label": null
+                                        },
+                                        {
+                                            "name": "Date_Sent",
+                                            "type": "date",
+                                            "label": null
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Record"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": 15,
+                        "module": "google-sheets:addRow",
+                        "version": 2,
+                        "parameters": {
+                            "__IMTCONN__": REDACTED_CONNECTION_ID
+                        },
+                        "mapper": {
+                            "from": "drive",
+                            "mode": "select",
+                            "values": {
+                                "0": "{{19.first_name}}",
+                                "1": "{{19.last_name}}",
+                                "2": "{{19.email}}",
+                                "3": "{{19.title}}",
+                                "4": "{{19.organization_name}}",
+                                "5": "{{19.organization.website_url}}",
+                                "6": "{{19.linkedin_url}}",
+                                "7": "Sent",
+                                "8": "{{formatDate(now; \"MM-DD-YYYY\")}}"
+                            },
+                            "sheetId": "Recruiter Emails",
+                            "spreadsheetId": "/YOUR_GOOGLE_SHEETS_ID",
+                            "includesHeaders": true,
+                            "insertDataOption": "INSERT_ROWS",
+                            "valueInputOption": "USER_ENTERED",
+                            "insertUnformatted": false
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 2100,
+                                "y": 0,
+                                "messages": [
+                                    {
+                                        "category": "reference",
+                                        "severity": "warning",
+                                        "message": "Referenced module 'Flow Control - Iterator' [19] is not accessible."
+                                    }
+                                ]
+                            },
+                            "restore": {
+                                "expect": {
+                                    "from": {
+                                        "label": "My Drive"
+                                    },
+                                    "mode": {
+                                        "label": "Search by path"
+                                    },
+                                    "sheetId": {
+                                        "label": "Recruiter Emails"
+                                    },
+                                    "spreadsheetId": {
+                                        "path": [
+                                            "Job Hunt 2025"
+                                        ]
+                                    },
+                                    "includesHeaders": {
+                                        "label": "Yes",
+                                        "nested": [
+                                            {
+                                                "name": "values",
+                                                "spec": [
+                                                    {
+                                                        "name": "0",
+                                                        "type": "text",
+                                                        "label": "First Name (A)"
+                                                    },
+                                                    {
+                                                        "name": "1",
+                                                        "type": "text",
+                                                        "label": "Last Name (B)"
+                                                    },
+                                                    {
+                                                        "name": "2",
+                                                        "type": "text",
+                                                        "label": "Email Address (C)"
+                                                    },
+                                                    {
+                                                        "name": "3",
+                                                        "type": "text",
+                                                        "label": "Job Title (D)"
+                                                    },
+                                                    {
+                                                        "name": "4",
+                                                        "type": "text",
+                                                        "label": "Company Name (E)"
+                                                    },
+                                                    {
+                                                        "name": "5",
+                                                        "type": "text",
+                                                        "label": "Company Website (F)"
+                                                    },
+                                                    {
+                                                        "name": "6",
+                                                        "type": "text",
+                                                        "label": "LinkedIn Profile URL (G)"
+                                                    },
+                                                    {
+                                                        "name": "7",
+                                                        "type": "text",
+                                                        "label": "Status (H)"
+                                                    },
+                                                    {
+                                                        "name": "8",
+                                                        "type": "text",
+                                                        "label": "Email Sent Date (I)"
+                                                    }
+                                                ],
+                                                "type": "collection",
+                                                "label": "Values"
+                                            }
+                                        ]
+                                    },
+                                    "insertDataOption": {
+                                        "mode": "chose",
+                                        "label": "Insert rows"
+                                    },
+                                    "valueInputOption": {
+                                        "mode": "chose",
+                                        "label": "User entered"
+                                    },
+                                    "insertUnformatted": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                "parameters": {
+                                    "__IMTCONN__": {
+                                        "data": {
+                                            "scoped": "true",
+                                            "connection": "google"
+                                        },
+                                        "label": "My Google connection (your-email@example.com)"
+                                    }
+                                }
+                            },
+                            "parameters": [
+                                {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:google",
+                                    "label": "Connection",
+                                    "required": true
+                                }
+                            ],
+                            "expect": [
+                                {
+                                    "name": "mode",
+                                    "type": "select",
+                                    "label": "Search Method",
+                                    "required": true,
+                                    "validate": {
+                                        "enum": [
+                                            "select",
+                                            "fromAll",
+                                            "map"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "insertUnformatted",
+                                    "type": "boolean",
+                                    "label": "Unformatted",
+                                    "required": true
+                                },
+                                {
+                                    "name": "valueInputOption",
+                                    "type": "select",
+                                    "label": "Value input option",
+                                    "validate": {
+                                        "enum": [
+                                            "USER_ENTERED",
+                                            "RAW"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "insertDataOption",
+                                    "type": "select",
+                                    "label": "Insert data option",
+                                    "validate": {
+                                        "enum": [
+                                            "INSERT_ROWS",
+                                            "OVERWRITE"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "from",
+                                    "type": "select",
+                                    "label": "Drive",
+                                    "required": true,
+                                    "validate": {
+                                        "enum": [
+                                            "drive",
+                                            "share",
+                                            "team"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "spreadsheetId",
+                                    "type": "file",
+                                    "label": "Spreadsheet ID",
+                                    "required": true
+                                },
+                                {
+                                    "name": "sheetId",
+                                    "type": "select",
+                                    "label": "Sheet Name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "includesHeaders",
+                                    "type": "select",
+                                    "label": "Table contains headers",
+                                    "required": true,
+                                    "validate": {
+                                        "enum": [
+                                            true,
+                                            false
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "values",
+                                    "spec": [
+                                        {
+                                            "name": "0",
+                                            "type": "text",
+                                            "label": "First Name (A)"
+                                        },
+                                        {
+                                            "name": "1",
+                                            "type": "text",
+                                            "label": "Last Name (B)"
+                                        },
+                                        {
+                                            "name": "2",
+                                            "type": "text",
+                                            "label": "Email Address (C)"
+                                        },
+                                        {
+                                            "name": "3",
+                                            "type": "text",
+                                            "label": "Job Title (D)"
+                                        },
+                                        {
+                                            "name": "4",
+                                            "type": "text",
+                                            "label": "Company Name (E)"
+                                        },
+                                        {
+                                            "name": "5",
+                                            "type": "text",
+                                            "label": "Company Website (F)"
+                                        },
+                                        {
+                                            "name": "6",
+                                            "type": "text",
+                                            "label": "LinkedIn Profile URL (G)"
+                                        },
+                                        {
+                                            "name": "7",
+                                            "type": "text",
+                                            "label": "Status (H)"
+                                        },
+                                        {
+                                            "name": "8",
+                                            "type": "text",
+                                            "label": "Email Sent Date (I)"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Values"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            ]
+        },
+        "zone": "us2.make.com",
+        "notes": []
+    }
+}
